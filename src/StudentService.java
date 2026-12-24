@@ -6,6 +6,9 @@ public class StudentService {
     private List<Student> students = new ArrayList<>();
 
     public void addStudent(Student student) {
+        if (student == null || student.getName() == null || student.getName().isBlank()) {
+            throw new IllegalArgumentException("Student name cannot be empty");
+        }
         students.add(student);
     }
 
